@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering</title>
+</head>
+<body>
+
+    <h2>Online Food Ordering Application</h2>
+
+    <button id="calculate">Calculate Bill</button>
+
+    <div id="output"></div>
+
+    <!-- TypeScript Compiler -->
+    <script src="https://cdn.jsdelivr.net/npm/typescript@5.0.4/lib/typescript.js"></script>
+
+    <!-- TypeScript Code -->
+    <script id="ts-code" type="text/plain">
+
+        interface Food {
+            name: string;
+            price: number;
+            quantity: number;
+        }
+
+        let foods: Food[] = [
+            { name: "Pizza", price: 200, quantity: 2 },
+            { name: "Burger", price: 100, quantity: 3 },
+            { name: "Sandwich", price: 80, quantity: 2 },
+            { name: "Pasta", price: 150, quantity: 1 },
+            { name: "French Fries", price: 70, quantity: 2 }
+        ];
+
+        function displayBill(): void {
+
+            let totalBill: number = 0;
+
+            let result = "<h3>Food Details</h3>";
+
+            foods.forEach((food) => {
+
+                let cost = food.price * food.quantity;
+
+                totalBill = totalBill + cost;
+
+                result += `
+                    Food Name: ${food.name} <br>
+                    Price: ₹${food.price} <br>
+                    Quantity: ${food.quantity} <br>
+                    Total Cost: ₹${cost} <br><br>
+                `;
+            });
+
+            result += "<h3>Final Bill: ₹" + totalBill + "</h3>";
+
+            const output = document.getElementById("output");
+
+            if (output) {
+                output.innerHTML = result;
+            }
+        }
+
+        document.getElementById("calculate")!
+            .addEventListener("click", displayBill);
+
+    </script>
+
+    <!-- Compile and Execute TypeScript -->
+    <script>
+        const tsCode = document.getElementById("ts-code").textContent;
+
+        const jsCode = ts.transpile(tsCode);
+
+        const script = document.createElement("script");
+
+        script.textContent = jsCode;
+
+        document.body.appendChild(script);
+    </script>
+
+</body>
+</html>
